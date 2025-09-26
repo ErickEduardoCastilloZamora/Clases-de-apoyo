@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apoyo Mecatrónica | HIGH-TECH</title>
+    <style>
+        /* Paleta de Colores: Oscuro, Azul Neón, Rojo Digital */
+        :root {
+            --bg-dark: #121212; /* Fondo muy oscuro */
+            --primary-blue: #00e6e6; /* Azul Cian/Neón */
+            --accent-red: #ff3366; /* Rojo Digital */
+            --text-light: #e0e0e0;
+            --container-bg: #1e1e1e;
+        }
+
+        /* Estilos Generales y Fondo Oscuro */
+        body {
+            font-family: 'Consolas', 'Courier New', monospace; /* Fuente de estilo digital */
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .infographic-container {
+            width: 90%;
+            max-width: 1000px;
+            background-color: var(--container-bg);
+            border-radius: 5px;
+            box-shadow: 0 0 20px rgba(0, 230, 230, 0.3); /* Sombra de neón */
+            overflow: hidden;
+            margin: 40px 0;
+        }
+
+        /* Encabezado con efecto "Glitch" */
+        .header {
+            background-color: var(--bg-dark);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--primary-blue);
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.8em;
+            letter-spacing: 3px;
+            color: var(--primary-blue);
+            text-shadow: 0 0 10px var(--primary-blue); /* Efecto neón en el texto */
+        }
+        .header p {
+            font-size: 1.1em;
+            color: var(--text-light);
+            margin-top: 10px;
+        }
+
+        /* Sección de Propósito/Objetivo (Caja de Alerta) */
+        .section-purpose {
+            background-color: rgba(255, 51, 102, 0.1); /* Rojo sutil */
+            padding: 25px;
+            text-align: center;
+            border-left: 5px solid var(--accent-red);
+        }
+        .section-purpose p {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--accent-red);
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        /* Sección de Pilares de Apoyo (Matriz de Datos) */
+        .section-pillars {
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .section-pillars h2 {
+            color: var(--primary-blue);
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            border-bottom: 1px dashed var(--primary-blue);
+            padding-bottom: 10px;
+        }
+        .pillar-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        .pillar-item {
+            background-color: #2a2a2a; /* Gris oscuro para las tarjetas */
+            padding: 25px 15px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 8px rgba(0, 230, 230, 0.1);
+        }
+        .pillar-item:hover {
+            transform: scale(1.05);
+            background-color: #333;
+            box-shadow: 0 0 15px var(--primary-blue); /* Destello al pasar el mouse */
+        }
+        .pillar-item .icon {
+            font-size: 2.5em;
+            color: var(--accent-red);
+            margin-bottom: 10px;
+            display: block;
+        }
+        .pillar-item strong {
+            display: block;
+            font-size: 1.1em;
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+        }
+        .pillar-item p {
+            font-size: 0.9em;
+            color: var(--text-light);
+        }
+
+        /* Sección de Importancia (Alerta de Misión) */
+        .section-why {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: 30px;
+            text-align: center;
+            border-top: 3px solid var(--accent-red);
+            border-bottom: 3px solid var(--accent-red);
+            margin: 30px 0;
+        }
+        .section-why h2 {
+            color: var(--accent-red);
+            margin-top: 0;
+            font-size: 1.8em;
+        }
+        .section-why p {
+            font-style: italic;
+            font-size: 1.1em;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* Sección de Contacto (Panel de Conexión) */
+        .section-contact {
+            padding: 30px;
+            text-align: center;
+            background-color: #242424;
+        }
+        .section-contact p {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        /* Imagen del QR */
+        .qr-placeholder {
+            width: 180px;
+            height: 180px;
+            background-color: #000;
+            border: 4px solid var(--primary-blue);
+            box-shadow: 0 0 15px rgba(0, 230, 230, 0.8);
+            margin: 0 auto 15px;
+        }
+        .qr-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Asegura que el código QR se vea completo */
+        }
+
+        .qr-label {
+            font-size: 1em;
+            color: var(--text-light);
+            display: block;
+        }
+
+        /* Imagen de Cabecera */
+        .image-placeholder {
+            height: 200px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border-bottom: 2px solid var(--primary-blue);
+        }
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Recorta la imagen para que cubra el área */
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="infographic-container">
+    
+    <div class="header">
+        <h1>Apoyo Estudiantil: MECATRÓNICA 4.0</h1>
+        <p>[SISTEMA DE ASISTENCIA REMOTA ACTIVADO]</p>
+    </div>
+
+    <div class="image-placeholder">
+        <img src="https://share.google/images/dZdt55YNoBPTGrR3G" alt="Circuito de Neón Digital" style="width: 100%; height: 100%; object-fit: cover; border-bottom: 2px solid var(--primary-blue);">
+    </div>
+
+    <div class="section-purpose">
+        <p>
+            // MISIÓN >> RESOLVER TUS DUDAS TÉCNICAS Y MAXIMIZAR TU RENDIMIENTO EN INGENIERÍA.
+        </p>
+    </div>
+
+    <div class="section-pillars">
+        <h2>:: MÓDULOS DE SOPORTE INTEGRAL ::</h2>
+        <div class="pillar-grid">
+            <div class="pillar-item">
+                <span class="icon">🤖</span>
+                <strong>Automatización [PLC/ROBÓTICA]</strong>
+                <p>Configuración, programación y lógica industrial.</p>
+            </div>
+            <div class="pillar-item">
+                <span class="icon">⚡</span>
+                <strong>Electrónica [CIRCUITOS/PCB]</strong>
+                <p>Análisis de circuitos, microcontroladores y diseño de hardware.</p>
+            </div>
+            <div class="pillar-item">
+                <span class="icon">🔭</span>
+                <strong>Control [TEORÍA/PID]</strong>
+                <p>Implementación de sistemas, estabilidad y optimización.</p>
+            </div>
+            <div class="pillar-item">
+                <span class="icon">🏭</span>
+                <strong>Manufactura [PROCESOS]</strong>
+                <p>Estándares de calidad y técnicas de producción avanzada.</p>
+            </div>
+            <div class="pillar-item">
+                <span class="icon">⚙️</span>
+                <strong>Maquinado [CNC/CAD-CAM]</strong>
+                <p>Programación de máquinas CNC y mecanizado de precisión.</p>
+            </div>
+            <div class="pillar-item">
+                <span class="icon">✏️</span>
+                <strong>Dibujo [PLANO/CAD]</strong>
+                <p>Software CAD, normas técnicas y lectura de planos.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-why">
+        <h2>// ¿POR QUÉ ESTA ASISTENCIA ES CRÍTICA?</h2>
+        <p>
+            **REQUERIMIENTO DEL SISTEMA:** El aprendizaje continuo es vital. Te ayudamos a superar obstáculos para que tu progreso sea lineal y te conviertas en el **Ingeniero 4.0** que el futuro necesita.
+        </p>
+    </div>
+
+    <div class="section-contact">
+        <p>ACCEDE AL PORTAL DE CONEXIÓN > ESCANEO REQUERIDO</p>
+        <div class="qr-placeholder">
+            <img src="[attachment_1](attachment)" alt="Código QR genérico de contacto">
+        </div>
+        <span class="qr-label">Escanea el código para el enlace directo a contacto y a nuestra Base de Datos Útil.</span>
+    </div>
+
+</div>
+
+</body>
+</html>
